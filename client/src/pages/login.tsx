@@ -3,7 +3,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
-import logo from "@assets/generated_images/minimalist_abstract_ai_brain_logo.png";
+import logoLight from "@assets/logo-light-v2-nospace_1764743176367.png";
+import logoDark from "@assets/logo-dark-v2-nospace_1764743176368.png";
 import { Github } from "lucide-react";
 
 export default function LoginPage() {
@@ -13,7 +14,18 @@ export default function LoginPage() {
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
             <Link href="/">
-                <img src={logo} alt="Knowledge Agents" className="w-12 h-12 rounded-xl cursor-pointer" />
+              <div className="cursor-pointer">
+                <img 
+                  src={logoLight} 
+                  alt="Knowledge Agents" 
+                  className="h-12 w-auto dark:hidden" 
+                />
+                <img 
+                  src={logoDark} 
+                  alt="Knowledge Agents" 
+                  className="h-12 w-auto hidden dark:block" 
+                />
+              </div>
             </Link>
           </div>
           <CardTitle className="text-2xl font-bold font-display">Welcome back</CardTitle>

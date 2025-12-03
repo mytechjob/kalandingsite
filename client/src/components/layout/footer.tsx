@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import logo from "@assets/generated_images/minimalist_abstract_ai_brain_logo.png";
+import logoLight from "@assets/logo-light-v2-nospace_1764743176367.png";
+import logoDark from "@assets/logo-dark-v2-nospace_1764743176368.png";
 import { Twitter, Github, Linkedin } from "lucide-react";
 
 export function Footer() {
@@ -10,8 +11,16 @@ export function Footer() {
           <div className="col-span-1 md:col-span-1">
             <Link href="/">
               <a className="flex items-center gap-2 font-display font-bold text-xl mb-4">
-                <img src={logo} alt="Knowledge Agents Logo" className="w-8 h-8 rounded-lg" />
-                <span>Knowledge Agents</span>
+                <img 
+                  src={logoLight} 
+                  alt="Knowledge Agents Logo" 
+                  className="h-8 w-auto dark:hidden" 
+                />
+                <img 
+                  src={logoDark} 
+                  alt="Knowledge Agents Logo" 
+                  className="h-8 w-auto hidden dark:block" 
+                />
               </a>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
