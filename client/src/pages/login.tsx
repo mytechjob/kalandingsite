@@ -18,12 +18,12 @@ export default function LoginPage() {
                 <img 
                   src={logoLight} 
                   alt="Knowledge Agents" 
-                  className="h-12 w-auto dark:hidden" 
+                  className="h-16 w-auto dark:hidden" 
                 />
                 <img 
                   src={logoDark} 
                   alt="Knowledge Agents" 
-                  className="h-12 w-auto hidden dark:block" 
+                  className="h-16 w-auto hidden dark:block" 
                 />
               </div>
             </Link>

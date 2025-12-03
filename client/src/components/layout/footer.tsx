@@ -14,12 +14,12 @@ export function Footer() {
                 <img 
                   src={logoLight} 
                   alt="Knowledge Agents Logo" 
-                  className="h-8 w-auto dark:hidden" 
+                  className="h-11 w-auto dark:hidden" 
                 />
                 <img 
                   src={logoDark} 
                   alt="Knowledge Agents Logo" 
-                  className="h-8 w-auto hidden dark:block" 
+                  className="h-11 w-auto hidden dark:block" 
                 />
               </a>
             </Link>
