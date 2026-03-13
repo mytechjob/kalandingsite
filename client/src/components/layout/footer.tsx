@@ -9,11 +9,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="col-span-1 md:col-span-1">
             <Link href="/">
-              <a className="flex items-center gap-2 font-display font-bold text-xl mb-4">
+              <a className="flex items-center gap-2 font-display font-bold text-xl mb-6">
                 <img 
                   src={logo} 
                   alt="FastBase Logo" 
-                  className="h-11 w-auto" 
+                  className="h-16 sm:h-20 w-auto" 
                 />
               </a>
             </Link>

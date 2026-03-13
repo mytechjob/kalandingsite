@@ -13,11 +13,11 @@ export default function LoginPage() {
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
             <Link href="/">
-              <div className="cursor-pointer">
+              <div className="cursor-pointer mb-2">
                 <img 
                   src={logo} 
                   alt="FastBase Logo" 
-                  className="h-16 w-auto" 
+                  className="h-24 w-auto" 
                 />
               </div>
             </Link>

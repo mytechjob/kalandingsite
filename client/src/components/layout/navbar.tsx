@@ -17,13 +17,13 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/">
           <a className="flex items-center gap-2 font-display font-bold text-xl">
             <img 
               src={logo} 
               alt="FastBase Logo" 
-              className="h-11 w-auto" 
+              className="h-16 sm:h-20 w-auto" 
             />
           </a>
         </Link>
