@@ -29,7 +29,7 @@ export default function Home() {
         <section className="py-24 bg-primary text-primary-foreground text-center">
             <div className="container mx-auto px-4">
                 <h2 className="text-3xl md:text-5xl font-bold font-display mb-6">Ready to build your AI Agent?</h2>
-                <p className="text-xl opacity-90 max-w-2xl mx-auto mb-10">Join thousands of businesses using Knowledge Agents to automate their customer support.</p>
+                <p className="text-xl opacity-90 max-w-2xl mx-auto mb-10">Join thousands of businesses using FastBase to automate their customer support.</p>
                 <button className="bg-background text-foreground hover:bg-background/90 font-bold py-3 px-8 rounded-md text-lg transition-colors">
                     Get Started for Free
                 </button>

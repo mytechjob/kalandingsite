@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import logoLight from "@assets/logo-light-v2-nospace_1764743176367.png";
-import logoDark from "@assets/logo-dark-v2-nospace_1764743176368.png";
+import logo from "@/assets/generated_images/fastbase_logo.png";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "next-themes";
@@ -22,15 +21,11 @@ export function Navbar() {
         <Link href="/">
           <a className="flex items-center gap-2 font-display font-bold text-xl">
             <img 
-              src={logoLight} 
-              alt="Knowledge Agents Logo" 
-              className="h-11 w-auto dark:hidden" 
+              src={logo} 
+              alt="FastBase Logo" 
+              className="h-11 w-auto rounded-lg" 
             />
-            <img 
-              src={logoDark} 
-              alt="Knowledge Agents Logo" 
-              className="h-11 w-auto hidden dark:block" 
-            />
+            <span>FastBase</span>
           </a>
         </Link>
 

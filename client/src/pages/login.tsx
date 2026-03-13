@@ -3,8 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
-import logoLight from "@assets/logo-light-v2-nospace_1764743176367.png";
-import logoDark from "@assets/logo-dark-v2-nospace_1764743176368.png";
+import logo from "@/assets/generated_images/fastbase_logo.png";
 import { Github } from "lucide-react";
 
 export default function LoginPage() {
@@ -16,14 +15,9 @@ export default function LoginPage() {
             <Link href="/">
               <div className="cursor-pointer">
                 <img 
-                  src={logoLight} 
-                  alt="Knowledge Agents" 
-                  className="h-16 w-auto dark:hidden" 
-                />
-                <img 
-                  src={logoDark} 
-                  alt="Knowledge Agents" 
-                  className="h-16 w-auto hidden dark:block" 
+                  src={logo} 
+                  alt="FastBase Logo" 
+                  className="h-16 w-auto rounded-xl" 
                 />
               </div>
             </Link>

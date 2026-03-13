@@ -1,6 +1,5 @@
 import { Link } from "wouter";
-import logoLight from "@assets/logo-light-v2-nospace_1764743176367.png";
-import logoDark from "@assets/logo-dark-v2-nospace_1764743176368.png";
+import logo from "@/assets/generated_images/fastbase_logo.png";
 import { Twitter, Github, Linkedin } from "lucide-react";
 
 export function Footer() {
@@ -12,15 +11,11 @@ export function Footer() {
             <Link href="/">
               <a className="flex items-center gap-2 font-display font-bold text-xl mb-4">
                 <img 
-                  src={logoLight} 
-                  alt="Knowledge Agents Logo" 
-                  className="h-11 w-auto dark:hidden" 
+                  src={logo} 
+                  alt="FastBase Logo" 
+                  className="h-11 w-auto rounded-lg" 
                 />
-                <img 
-                  src={logoDark} 
-                  alt="Knowledge Agents Logo" 
-                  className="h-11 w-auto hidden dark:block" 
-                />
+                <span>FastBase</span>
               </a>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
@@ -66,7 +61,7 @@ export function Footer() {
         </div>
 
         <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Knowledge Agents. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} FastBase. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-primary">Privacy</a>
             <a href="#" className="hover:text-primary">Terms</a>

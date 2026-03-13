@@ -88,7 +88,7 @@ export function Hero() {
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded bg-green-100 flex items-center justify-center text-green-600 font-bold">WEB</div>
                             <div>
-                                <div className="font-medium">knowledge-agents.com/docs</div>
+                                <div className="font-medium">fastbase.com/docs</div>
                                 <div className="text-xs text-muted-foreground">Crawled 14 pages</div>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ export function Hero() {
                         <div className="flex gap-3">
                             <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-primary-foreground font-bold text-xs">KA</div>
                             <div className="bg-primary/10 p-3 rounded-r-xl rounded-bl-xl">
-                                Hi! How can I help you with Knowledge Agents today?
+                                Hi! How can I help you with FastBase today?
                             </div>
                         </div>
                         <div className="flex gap-3 flex-row-reverse">
