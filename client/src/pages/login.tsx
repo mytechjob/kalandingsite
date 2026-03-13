@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
-import logo from "@/assets/generated_images/fastbase_logo.png";
+import logo from "@assets/FastBase-logo_1773431248117.png";
 import { Github } from "lucide-react";
 
 export default function LoginPage() {
@@ -17,7 +17,7 @@ export default function LoginPage() {
                 <img 
                   src={logo} 
                   alt="FastBase Logo" 
-                  className="h-16 w-auto rounded-xl" 
+                  className="h-16 w-auto" 
                 />
               </div>
             </Link>

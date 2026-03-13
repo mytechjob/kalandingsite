@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logo from "@/assets/generated_images/fastbase_logo.png";
+import logo from "@assets/FastBase-logo_1773431248117.png";
 import { Twitter, Github, Linkedin } from "lucide-react";
 
 export function Footer() {
@@ -13,9 +13,8 @@ export function Footer() {
                 <img 
                   src={logo} 
                   alt="FastBase Logo" 
-                  className="h-11 w-auto rounded-lg" 
+                  className="h-11 w-auto" 
                 />
-                <span>FastBase</span>
               </a>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
