@@ -5,7 +5,7 @@ import { Send, Bot } from "lucide-react";
 
 export function DemoSection() {
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! I'm the FastBase bot. Ask me anything about this platform." }
+    { role: "assistant", content: "Hi! I'm the Knowledge Agents bot. Ask me anything about this platform." }
   ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -20,7 +20,7 @@ export function DemoSection() {
 
     // Mock response
     setTimeout(() => {
-      let response = "I can help with that! FastBase allows you to build custom chatbots trained on your data.";
+      let response = "I can help with that! Knowledge Agents allows you to build custom chatbots trained on your data.";
       if (userMsg.toLowerCase().includes("pricing")) {
         response = "We offer a Free plan, a Hobby plan at $19/mo, and a Standard plan at $99/mo.";
       } else if (userMsg.toLowerCase().includes("pdf")) {
@@ -39,7 +39,7 @@ export function DemoSection() {
           <div className="flex-1 max-w-xl">
             <h2 className="text-3xl md:text-4xl font-bold font-display mb-4">Try it yourself</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Experience the power of FastBase firsthand. This bot is trained on our documentation and website content.
+              Experience the power of Knowledge Agents firsthand. This bot is trained on our documentation and website content.
             </p>
             
             <div className="space-y-6">
@@ -74,7 +74,7 @@ export function DemoSection() {
                   <Bot className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-bold">FastBase Agent</div>
+                  <div className="font-bold">Knowledge Agents</div>
                   <div className="text-xs opacity-80">Ask me anything</div>
                 </div>
               </div>

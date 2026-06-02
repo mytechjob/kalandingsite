@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 
 const posts = [
   {
-    title: "Introducing FastBase 2.0",
+    title: "Introducing Knowledge Agents 2.0",
     excerpt: "We've completely rebuilt our engine to support Gemini 2.0 and Claude 3.5 Sonnet, making your agents faster and smarter.",
     date: "Dec 03, 2025",
     category: "Product Update",
@@ -21,7 +21,7 @@ const posts = [
   },
   {
     title: "Customer Support Automation Case Study",
-    excerpt: "How Acme Corp reduced support ticket volume by 65% using FastBase on their help center.",
+    excerpt: "How Acme Corp reduced support ticket volume by 65% using Knowledge Agents on their help center.",
     date: "Nov 15, 2025",
     category: "Case Study",
     image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&q=80&w=800"
@@ -44,7 +44,7 @@ export default function BlogPage() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h1 className="text-5xl font-bold font-display mb-4">Blog & Resources</h1>
             <p className="text-xl text-muted-foreground">
-              Latest updates, tutorials, and insights from the FastBase team.
+              Latest updates, tutorials, and insights from the Knowledge Agents team.
             </p>
           </div>
 

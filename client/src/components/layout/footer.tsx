@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logo from "@assets/FastBase-logo_1773431248117.png";
+import logo from "@assets/KA-logo.png";
 import { Twitter, Github, Linkedin } from "lucide-react";
 
 export function Footer() {
@@ -12,13 +12,13 @@ export function Footer() {
               <a className="flex items-center gap-2 font-display font-bold text-xl mb-6">
                 <img 
                   src={logo} 
-                  alt="FastBase Logo" 
+                  alt="Knowledge Agents Logo" 
                   className="h-16 sm:h-20 w-auto" 
                 />
               </a>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
-              Build AI chatbots trained on your data. Embed them on your website and let them handle customer support.
+              AI-powered knowledge pages and intelligent chat. Empower your customers with instant answers from your content.
             </p>
             <div className="flex gap-4">
               <a href="#" className="text-muted-foreground hover:text-primary"><Twitter className="w-5 h-5" /></a>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} FastBase. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Knowledge Agents. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-primary">Privacy</a>
             <a href="#" className="hover:text-primary">Terms</a>

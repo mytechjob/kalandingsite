@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
-import logo from "@assets/FastBase-logo_1773431248117.png";
+import logo from "@assets/KA-logo.png";
 import { Github } from "lucide-react";
 
 export default function LoginPage() {
@@ -16,7 +16,7 @@ export default function LoginPage() {
               <div className="cursor-pointer mb-2">
                 <img 
                   src={logo} 
-                  alt="FastBase Logo" 
+                  alt="Knowledge Agents Logo" 
                   className="h-24 w-auto" 
                 />
               </div>

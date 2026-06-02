@@ -39,7 +39,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
         >
-          Build AI chatbots trained on your data. Embed them on your website and let them handle customer support, lead generation, and more.
+          Empower your customers with AI-powered knowledge pages and intelligent chat. Build, embed, and scale your customer knowledge experience.
         </motion.p>
 
         <motion.div 
@@ -88,7 +88,7 @@ export function Hero() {
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded bg-green-100 flex items-center justify-center text-green-600 font-bold">WEB</div>
                             <div>
-                                <div className="font-medium">fastbase.com/docs</div>
+                                <div className="font-medium">knowledgeagents.com/docs</div>
                                 <div className="text-xs text-muted-foreground">Crawled 14 pages</div>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ export function Hero() {
                         <div className="flex gap-3">
                             <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-primary-foreground font-bold text-xs">KA</div>
                             <div className="bg-primary/10 p-3 rounded-r-xl rounded-bl-xl">
-                                Hi! How can I help you with FastBase today?
+                                Hi! How can I help you with Knowledge Agents today?
                             </div>
                         </div>
                         <div className="flex gap-3 flex-row-reverse">
