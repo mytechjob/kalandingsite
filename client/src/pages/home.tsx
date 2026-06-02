@@ -1,42 +1,57 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { PageLayout } from "@/components/layout/page-layout";
 import { Hero } from "@/components/sections/hero";
+import { Logos } from "@/components/sections/logos";
 import { Features } from "@/components/sections/features";
-import { Pricing } from "@/components/sections/pricing";
+import { HowItWorks } from "@/components/sections/how-it-works";
+import { Actions } from "@/components/sections/actions";
 import { DemoSection } from "@/components/sections/demo";
+import { Stats } from "@/components/sections/stats";
+import { UseCases } from "@/components/sections/use-cases";
+import { Integrations } from "@/components/sections/integrations";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Pricing } from "@/components/sections/pricing";
+import { FAQ } from "@/components/sections/faq";
+import { CTA } from "@/components/sections/cta";
+import { SEO, faqSchema, howToSchema } from "@/lib/seo";
+import { HOME_FAQS, HOW_IT_WORKS } from "@/data/content";
+import { allKeywords } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-      <main>
-        <Hero />
-        <div className="py-10 border-y bg-muted/20 overflow-hidden">
-            <div className="container mx-auto px-4">
-                <p className="text-center text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6">Trusted by innovative teams</p>
-                <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale">
-                   <span className="text-xl font-bold font-display">ACME Corp</span>
-                   <span className="text-xl font-bold font-display">GlobalTech</span>
-                   <span className="text-xl font-bold font-display">Nebula AI</span>
-                   <span className="text-xl font-bold font-display">Starlight</span>
-                   <span className="text-xl font-bold font-display">Vertex</span>
-                </div>
-            </div>
-        </div>
-        <Features />
-        <DemoSection />
-        <Pricing />
-        <section className="py-24 bg-primary text-primary-foreground text-center">
-            <div className="container mx-auto px-4">
-                <h2 className="text-3xl md:text-5xl font-bold font-display mb-6">Ready to build your AI Agent?</h2>
-                <p className="text-xl opacity-90 max-w-2xl mx-auto mb-10">Join thousands of businesses using Knowledge Agents to empower their customers.</p>
-                <button className="bg-background text-foreground hover:bg-background/90 font-bold py-3 px-8 rounded-md text-lg transition-colors">
-                    Get Started for Free
-                </button>
-            </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+    <PageLayout>
+      <SEO
+        title="Knowledge Agents | Build AI Agents That Answer & Take Action"
+        description="Build no-code AI chatbots and chat pages trained on your content. Knowledge Agents answer customer questions 24/7 and take real actions — book meetings, create tickets, check orders, and capture leads. Start free, no credit card."
+        path="/"
+        keywords={allKeywords("core", "support", "agentic")}
+        jsonLd={[
+          faqSchema(HOME_FAQS),
+          howToSchema({
+            name: "How to build a Knowledge Agent",
+            description:
+              "Build an AI agent trained on your content that answers questions and takes action, in three no-code steps.",
+            steps: HOW_IT_WORKS.map((s) => ({
+              name: s.title.replace(/^\d+\.\s*/, ""),
+              text: s.description,
+            })),
+          }),
+        ]}
+      />
+      <Hero />
+      <Logos />
+      <Features limit={8} />
+      <HowItWorks />
+      <Actions />
+      <DemoSection />
+      <Stats />
+      <UseCases />
+      <Integrations />
+      <Testimonials />
+      <Pricing />
+      <FAQ
+        subheading="Everything you need to know about building AI agents with Knowledge Agents."
+      />
+      <CTA />
+    </PageLayout>
   );
 }

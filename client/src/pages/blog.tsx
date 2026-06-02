@@ -1,88 +1,122 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { PageLayout, PageHero } from "@/components/layout/page-layout";
+import { Newsletter } from "@/components/sections/newsletter";
+import { CTA } from "@/components/sections/cta";
 import { Link } from "wouter";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
-const posts = [
-  {
-    title: "Introducing Knowledge Agents 2.0",
-    excerpt: "We've completely rebuilt our engine to support Gemini 2.0 and Claude 3.5 Sonnet, making your agents faster and smarter.",
-    date: "Dec 03, 2025",
-    category: "Product Update",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "How to train your AI on technical documentation",
-    excerpt: "Best practices for preparing your PDFs and Markdown files to ensure your chatbot gives accurate technical answers.",
-    date: "Nov 28, 2025",
-    category: "Tutorial",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Customer Support Automation Case Study",
-    excerpt: "How Acme Corp reduced support ticket volume by 65% using Knowledge Agents on their help center.",
-    date: "Nov 15, 2025",
-    category: "Case Study",
-    image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "The Future of AI Agents in 2026",
-    excerpt: "Our predictions for how autonomous agents will evolve to handle complex tasks beyond just answering questions.",
-    date: "Nov 01, 2025",
-    category: "Insight",
-    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=800"
-  }
-];
+import { SEO, breadcrumbSchema } from "@/lib/seo";
+import { POSTS } from "@/data/blog";
+import { absoluteUrl } from "@/lib/site";
+import { ArrowRight, Clock } from "lucide-react";
 
 export default function BlogPage() {
-  return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-      <main className="flex-1 py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h1 className="text-5xl font-bold font-display mb-4">Blog & Resources</h1>
-            <p className="text-xl text-muted-foreground">
-              Latest updates, tutorials, and insights from the Knowledge Agents team.
-            </p>
-          </div>
+  const [featured, ...rest] = POSTS;
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {posts.map((post, index) => (
-              <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow border-border/50">
-                <div className="h-64 overflow-hidden">
-                  <img 
-                    src={post.image} 
-                    alt={post.title} 
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+  return (
+    <PageLayout>
+      <SEO
+        title="Blog | AI Agents, Customer Support & GEO Insights"
+        description="Guides, playbooks, and product news on building AI agents, automating customer support, agentic actions, RAG, and Generative Engine Optimization (GEO)."
+        path="/blog"
+        keywords={[
+          "AI customer support blog",
+          "AI agent guides",
+          "customer support automation",
+          "generative engine optimization",
+        ]}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: "Knowledge Agents Blog",
+            url: absoluteUrl("/blog"),
+            blogPost: POSTS.map((p) => ({
+              "@type": "BlogPosting",
+              headline: p.title,
+              url: absoluteUrl(`/blog/${p.slug}`),
+              datePublished: p.date,
+              author: { "@type": "Person", name: p.author.name },
+            })),
+          },
+        ]}
+      />
+      <PageHero
+        eyebrow="Blog & Resources"
+        title="Build better AI customer experiences"
+        description="Practical guides and playbooks on AI agents, support automation, agentic actions, and getting cited by AI search engines."
+      />
+
+      <div className="container mx-auto px-4 py-16">
+        {/* Featured post */}
+        <Link href={`/blog/${featured.slug}`}>
+          <a className="group grid lg:grid-cols-2 gap-8 mb-16 items-center bg-background border rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+            <div className="h-64 lg:h-full overflow-hidden">
+              <img
+                src={featured.image}
+                alt={featured.title}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-8 lg:pr-12">
+              <div className="flex items-center gap-3 mb-3">
+                <Badge>Featured</Badge>
+                <Badge variant="secondary">{featured.category}</Badge>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold font-display mb-3 group-hover:text-primary transition-colors">
+                {featured.title}
+              </h2>
+              <p className="text-muted-foreground text-lg mb-4">{featured.excerpt}</p>
+              <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">{featured.author.name}</span>
+                <span>{featured.dateDisplay}</span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> {featured.readTime}
+                </span>
+              </div>
+            </div>
+          </a>
+        </Link>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {rest.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`}>
+              <a className="group flex flex-col bg-background border rounded-2xl overflow-hidden hover:shadow-lg transition-shadow h-full">
+                <div className="h-48 overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <CardHeader>
+                <div className="p-6 flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-2">
                     <Badge variant="secondary">{post.category}</Badge>
-                    <span className="text-sm text-muted-foreground">{post.date}</span>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Clock className="w-3 h-3" /> {post.readTime}
+                    </span>
                   </div>
-                  <CardTitle className="font-display text-2xl hover:text-primary cursor-pointer">
+                  <h3 className="text-xl font-bold font-display mb-2 group-hover:text-primary transition-colors">
                     {post.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base">
-                    {post.excerpt}
-                  </CardDescription>
-                </CardContent>
-                <CardFooter>
-                  <Link href="#">
-                    <a className="text-primary font-medium hover:underline">Read more &rarr;</a>
-                  </Link>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4 flex-1">{post.excerpt}</p>
+                  <span className="text-primary text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Read more <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </a>
+            </Link>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+
+      <Newsletter />
+      <CTA />
+    </PageLayout>
   );
 }

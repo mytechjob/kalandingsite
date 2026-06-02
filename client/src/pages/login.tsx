@@ -5,10 +5,17 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Link } from "wouter";
 import logo from "@assets/KA-logo.png";
 import { Github } from "lucide-react";
+import { SEO } from "@/lib/seo";
 
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
+      <SEO
+        title="Sign in | Knowledge Agents"
+        description="Sign in to your Knowledge Agents account to build and manage your AI agents."
+        path="/login"
+        noindex
+      />
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">

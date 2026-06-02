@@ -10,27 +10,43 @@ export function DemoSection() {
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
-    
-    const userMsg = input;
-    setMessages([...messages, { role: "user", content: userMsg }]);
+  const handleSend = (text?: string) => {
+    const userMsg = (text ?? input).trim();
+    if (!userMsg) return;
+
+    setMessages((prev) => [...prev, { role: "user", content: userMsg }]);
     setInput("");
     setIsTyping(true);
 
-    // Mock response
+    // Mock, illustrative responses. A real Knowledge Agent answers from your
+    // content via RAG and can take actions through your connected tools.
     setTimeout(() => {
-      let response = "I can help with that! Knowledge Agents allows you to build custom chatbots trained on your data.";
-      if (userMsg.toLowerCase().includes("pricing")) {
-        response = "We offer a Free plan, a Hobby plan at $19/mo, and a Standard plan at $99/mo.";
-      } else if (userMsg.toLowerCase().includes("pdf")) {
-        response = "Yes, you can upload PDF files to train your chatbot. We also support crawling websites.";
+      const q = userMsg.toLowerCase();
+      let response =
+        "Great question! A Knowledge Agent is trained on your content and answers like this — instantly and 24/7. It can also take actions like booking meetings, creating tickets, and checking orders.";
+
+      if (q.includes("price") || q.includes("pricing") || q.includes("cost") || q.includes("plan")) {
+        response =
+          "We have four plans: Free ($0), Hobby ($19/mo), Standard ($99/mo), and Unlimited ($399/mo). The Free plan needs no credit card. Want me to recommend one based on your volume?";
+      } else if (q.includes("pdf") || q.includes("train") || q.includes("data") || q.includes("upload")) {
+        response =
+          "You can train me on PDF, DOCX, TXT, and Markdown files, pasted text, or by crawling your website and help center. I use Retrieval-Augmented Generation, so answers stay grounded in your content with citations.";
+      } else if (q.includes("action") || q.includes("book") || q.includes("ticket") || q.includes("do")) {
+        response =
+          "Beyond answering, I take action: book a meeting on your calendar, create a support ticket, look up an order, start a return, or qualify a lead — all with guardrails you control.";
+      } else if (q.includes("embed") || q.includes("website") || q.includes("install")) {
+        response =
+          "Add me to any site with one script tag, or publish a standalone chat page with its own URL — no website required. I also work via API for custom builds.";
+      } else if (q.includes("language")) {
+        response = "I detect and respond in 80+ languages automatically — train once, support everyone.";
       }
-      
-      setMessages(prev => [...prev, { role: "assistant", content: response }]);
+
+      setMessages((prev) => [...prev, { role: "assistant", content: response }]);
       setIsTyping(false);
-    }, 1000);
+    }, 900);
   };
+
+  const suggestions = ["How do I train it?", "What actions can it take?", "How much does it cost?"];
 
   return (
     <section id="demo" className="py-24 bg-background overflow-hidden">
@@ -107,17 +123,34 @@ export function DemoSection() {
               </div>
 
               <div className="p-4 border-t bg-background">
-                <form 
-                  onSubmit={(e) => { e.preventDefault(); handleSend(); }}
+                {messages.length <= 1 && (
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {suggestions.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => handleSend(s)}
+                        className="text-xs px-3 py-1.5 rounded-full border bg-muted/40 hover:bg-muted hover:border-primary/40 transition-colors"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSend();
+                  }}
                   className="flex gap-2"
                 >
-                  <Input 
-                    value={input} 
+                  <Input
+                    value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Type your message..." 
+                    placeholder="Type your message..."
                     className="flex-1"
                   />
-                  <Button type="submit" size="icon">
+                  <Button type="submit" size="icon" aria-label="Send message">
                     <Send className="w-4 h-4" />
                   </Button>
                 </form>

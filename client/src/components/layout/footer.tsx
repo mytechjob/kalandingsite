@@ -1,69 +1,113 @@
 import { Link } from "wouter";
 import logo from "@assets/KA-logo.png";
 import { Twitter, Github, Linkedin } from "lucide-react";
+import { SITE } from "@/lib/site";
+
+const columns: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "/features" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Live demo", href: "/#demo" },
+      { label: "Integrations", href: "/features#actions" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { label: "Customer support", href: "/solutions/customer-support" },
+      { label: "E-commerce", href: "/solutions/ecommerce" },
+      { label: "SaaS & software", href: "/solutions/saas" },
+      { label: "Healthcare", href: "/solutions/healthcare" },
+      { label: "Real estate", href: "/solutions/real-estate" },
+      { label: "Education", href: "/solutions/education" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog", href: "/blog" },
+      { label: "What is a Knowledge Agent?", href: "/what-is-a-knowledge-agent" },
+      { label: "vs. chatbots", href: "/compare" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+  },
+];
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  if (href.includes("#")) {
+    return (
+      <a href={href} className="hover:text-primary transition-colors">
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href}>
+      <a className="hover:text-primary transition-colors">{children}</a>
+    </Link>
+  );
+}
 
 export function Footer() {
   return (
     <footer className="bg-muted/30 border-t pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          <div className="col-span-1 md:col-span-1">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
+          <div className="col-span-2">
             <Link href="/">
-              <a className="flex items-center gap-2 font-display font-bold text-xl mb-6">
-                <img 
-                  src={logo} 
-                  alt="Knowledge Agents Logo" 
-                  className="h-16 sm:h-20 w-auto" 
-                />
+              <a className="flex items-center gap-2 font-display font-bold text-xl mb-4">
+                <img src={logo} alt="Knowledge Agents logo" className="h-16 sm:h-20 w-auto" />
               </a>
             </Link>
-            <p className="text-sm text-muted-foreground mb-4">
-              AI-powered knowledge pages and intelligent chat. Empower your customers with instant answers from your content.
+            <p className="text-sm text-muted-foreground mb-4 max-w-xs">
+              The no-code platform to build AI agents that answer customer questions and take real
+              action — trained on your content, live in minutes.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-muted-foreground hover:text-primary"><Twitter className="w-5 h-5" /></a>
-              <a href="#" className="text-muted-foreground hover:text-primary"><Github className="w-5 h-5" /></a>
-              <a href="#" className="text-muted-foreground hover:text-primary"><Linkedin className="w-5 h-5" /></a>
+              <a href={SITE.social.twitter} aria-label="Twitter" className="text-muted-foreground hover:text-primary">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href={SITE.social.github} aria-label="GitHub" className="text-muted-foreground hover:text-primary">
+                <Github className="w-5 h-5" />
+              </a>
+              <a href={SITE.social.linkedin} aria-label="LinkedIn" className="text-muted-foreground hover:text-primary">
+                <Linkedin className="w-5 h-5" />
+              </a>
             </div>
           </div>
 
-          <div>
-            <h4 className="font-bold mb-4">Product</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/pricing"><a className="hover:text-primary">Pricing</a></Link></li>
-              <li><a href="#" className="hover:text-primary">Showcase</a></li>
-              <li><a href="#" className="hover:text-primary">Integrations</a></li>
-              <li><a href="#" className="hover:text-primary">Changelog</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Resources</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">Documentation</a></li>
-              <li><Link href="/blog"><a className="hover:text-primary">Blog</a></Link></li>
-              <li><a href="#" className="hover:text-primary">Community</a></li>
-              <li><a href="#" className="hover:text-primary">Help Center</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Company</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">About</a></li>
-              <li><a href="#" className="hover:text-primary">Careers</a></li>
-              <li><a href="#" className="hover:text-primary">Contact</a></li>
-              <li><a href="#" className="hover:text-primary">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-primary">Terms of Service</a></li>
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h4 className="font-bold mb-4 text-sm">{col.title}</h4>
+              <ul className="space-y-2.5 text-sm text-muted-foreground">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterLink href={link.href}>{link.label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Knowledge Agents. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {SITE.legalName} All rights reserved.
+          </p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary">Privacy</a>
-            <a href="#" className="hover:text-primary">Terms</a>
+            <Link href="/privacy"><a className="hover:text-primary">Privacy</a></Link>
+            <Link href="/terms"><a className="hover:text-primary">Terms</a></Link>
+            <a href={`mailto:${SITE.email}`} className="hover:text-primary">{SITE.email}</a>
           </div>
         </div>
       </div>
